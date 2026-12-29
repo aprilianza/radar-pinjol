@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Radar Pinjol: Pinjaman Online di Indonesia 2025</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Radar Pinjol</h1>
+    <p>Visualisasi dan Analisis Spasial Pinjaman Online di Indonesia Periode 2025</p>
+    <label for="filter-bulan">Bulan</label>
+    <select id="filter-bulan"></select>
+  </header>
+
+  <main>
+    <section id="kartu" aria-label="Ringkasan nasional"></section>
+
+    <section>
+      <h2>Tren outstanding dan TWP90</h2>
+      <div class="chart"><canvas id="chart-tren" role="img" aria-label="Grafik garis outstanding dan TWP90 nasional per bulan"></canvas></div>
+    </section>
+
+    <section>
+      <h2>Peta per provinsi</h2>
+      <label for="metrik-peta">Tampilkan</label>
+      <select id="metrik-peta">
+        <option value="twp90">TWP90 (%)</option>
+        <option value="outstanding">Outstanding (miliar Rp)</option>
+      </select>
+      <div id="peta"></div>
+    </section>
+
+    <section>
+      <h2>10 provinsi dengan outstanding terbesar</h2>
+      <div class="chart"><canvas id="chart-bar" role="img" aria-label="Grafik batang 10 provinsi dengan outstanding terbesar"></canvas></div>
+    </section>
+
+    <section>
+      <h2>Outstanding dan TWP90 per provinsi</h2>
+      <div class="chart"><canvas id="chart-scatter" role="img" aria-label="Diagram pencar outstanding terhadap TWP90 untuk 38 provinsi"></canvas></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Sumber: Otoritas Jasa Keuangan, Statistik LPBBTI Desember 2025, Tabel 9.
+      <a href="https://ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/default.aspx">ojk.go.id</a></p>
+    <p>Data hanya mencakup penyelenggara pinjaman online berizin OJK. TWP90 adalah persentase pinjaman yang menunggak lebih dari 90 hari.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="data.js"></script>
+  <script src="peta.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
