@@ -1,16 +1,308 @@
+:root {
+  --latar: #d9d9d9;
+  --panel: #efefef;
+  --kartu: #ffffff;
+  --garis: #dcdcdf;
+  --tinta: #111114;
+  --redup: #5c5c66;
+  --jawa: #5b2be8;
+  --luar: #e0a100;
+  --dki: #e04a1b;
+  --angka: #0f766e;
+}
+
 * { box-sizing: border-box; }
 
+html { scroll-behavior: smooth; }
+
 body {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 16px;
-  font-family: system-ui, sans-serif;
+  margin: 0;
+  padding: 32px;
+  background: var(--latar);
+  color: var(--tinta);
+  font: 500 16px/1.45 Urbanist, system-ui, sans-serif;
 }
+
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+a, button, select { cursor: pointer; }
+
+:focus-visible {
+  outline: 3px solid var(--jawa);
+  outline-offset: 2px;
+}
+
+.panel {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px;
+  border-radius: 32px;
+  background: var(--panel);
+}
+
+/* Kepala halaman */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.judul p { margin-top: 8px; color: var(--redup); }
+
+nav { display: flex; flex-wrap: wrap; gap: 6px; }
+
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--garis);
+  border-radius: 22px;
+  color: inherit;
+  text-decoration: none;
+}
+
+nav a:hover { background: var(--kartu); }
+nav a:active { background: var(--garis); }
+
+/* Ringkasan */
+main {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ringkasan {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 40px 0 20px;
+}
+
+#kartu { display: flex; flex-wrap: wrap; gap: 24px 56px; }
+
+#kartu .label { color: var(--redup); }
+
+#kartu .angka {
+  color: var(--angka);
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+#kartu .ubah { font-size: 0.9375rem; }
+
+.pilih { display: flex; align-items: center; gap: 10px; }
+.pilih label { color: var(--redup); }
+
+select {
+  min-height: 44px;
+  padding: 0 40px 0 16px;
+  border: 1px solid var(--garis);
+  border-radius: 12px;
+  appearance: none;
+  background: var(--kartu) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23111114' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;
+  color: inherit;
+  font: inherit;
+}
+
+select:hover { border-color: var(--redup); }
+
+/* Kartu */
+.kartu {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px;
+  border-radius: 24px;
+  background: var(--kartu);
+  scroll-margin-top: 16px;
+}
+
+.lebar { grid-column: span 8; }
+.sempit { grid-column: span 4; }
+.separuh { grid-column: span 6; }
+
+.kepala {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.kepala > :first-child { flex: 1 1 240px; }
+
+h2 { font-size: 1.375rem; font-weight: 700; line-height: 1.2; }
+
+.kepala p { margin-top: 4px; color: var(--redup); }
+
+.catatan { margin-top: 12px; color: var(--redup); font-size: 0.875rem; }
 
 /* Chart.js butuh wadah dengan tinggi tetap agar ukurannya mengikuti layar */
-.chart {
-  position: relative;
-  height: 360px;
+.chart { position: relative; flex: 1; min-height: 340px; }
+.chart canvas { position: absolute; inset: 0; }
+
+.saklar {
+  display: flex;
+  padding: 4px;
+  border-radius: 26px;
+  background: var(--panel);
 }
 
-#peta { height: 420px; }
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+.saklar button:hover { text-decoration: underline; }
+.saklar button[aria-pressed="true"] { background: var(--tinta); color: #fff; }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.legenda button, .legenda li { display: flex; align-items: center; gap: 8px; padding: 0; }
+.legenda button { border-radius: 8px; }
+.legenda button:hover { text-decoration: underline; }
+.legenda button[aria-pressed="false"] { color: var(--redup); text-decoration: line-through; }
+.legenda button[aria-pressed="false"] i { opacity: 0.3; }
+.kunci { margin-bottom: 12px; }
+
+.legenda i { width: 12px; height: 12px; border-radius: 50%; background: var(--tinta); }
+.legenda i.jawa { background: var(--jawa); }
+.legenda i.luar { background: var(--luar); }
+.legenda i.dki { background: var(--dki); }
+.legenda i.segitiga { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+
+/* Peta */
+#peta {
+  flex: 1;
+  min-height: 340px;
+  border-radius: 12px;
+  background: none;
+  font: inherit;
+}
+
+#peta path { transition: fill 0.7s; }
+
+#bulan-peta {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 500;
+  pointer-events: none;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+#putar { min-width: 84px; border-radius: 12px; background: var(--tinta); color: #fff; }
+#putar:hover { background: var(--jawa); }
+#putar:active { background: var(--redup); }
+
+#legenda-peta { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 0.9375rem; }
+#legenda-peta li { display: flex; align-items: center; gap: 8px; }
+#legenda-peta i { width: 22px; height: 12px; border-radius: 3px; }
+
+.leaflet-tooltip {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 0.16);
+  color: var(--tinta);
+  font: 500 0.9375rem/1.4 Urbanist, system-ui, sans-serif;
+}
+
+.leaflet-tooltip.penanda { padding: 2px 8px; border-radius: 6px; box-shadow: none; font-weight: 700; }
+.leaflet-tooltip.penanda::before { display: none; }
+
+.leaflet-touch .leaflet-bar a, .leaflet-bar a { width: 44px; height: 44px; line-height: 44px; }
+
+/* Tabel */
+.gulir { --tinggi-judul: 52px; flex: 1 1 380px; height: 380px; overflow: hidden scroll; }
+
+/* Jalur scrollbar dimulai di bawah judul kolom, jadi judulnya terlihat diam */
+.gulir::-webkit-scrollbar { width: 10px; }
+.gulir::-webkit-scrollbar-track { margin-top: var(--tinggi-judul); border-radius: 5px; }
+.gulir::-webkit-scrollbar-thumb { border-radius: 5px; background: transparent; }
+.gulir.digulir::-webkit-scrollbar-track { background: var(--panel); }
+.gulir.digulir::-webkit-scrollbar-thumb { background: #a3a3ad; }
+
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-variant-numeric: tabular-nums; }
+
+th, td { padding: 9px 8px; border-bottom: 1px solid var(--garis); text-align: right; }
+th:first-child, td:first-child { padding-left: 0; text-align: left; }
+
+thead th { position: sticky; top: 0; z-index: 1; background: var(--kartu); font-weight: 600; }
+tbody th { font-weight: 500; }
+thead th { height: var(--tinggi-judul); padding-top: 0; padding-bottom: 0; }
+
+thead button { position: relative; padding: 0; border-radius: 4px; text-align: inherit; }
+thead button:hover { text-decoration: underline; }
+/* Panah di luar teks agar judul tetap sejajar dengan angkanya */
+[aria-sort] button::after { content: "▼"; position: absolute; top: 50%; right: 100%; margin-right: 3px; font-size: 0.5625rem; transform: translateY(-50%); }
+[aria-sort="ascending"] button::after { content: "▲"; }
+th:first-child button::after { right: auto; left: 100%; margin-left: 3px; }
+
+footer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 40px;
+  margin-top: 32px;
+  color: var(--redup);
+  font-size: 0.9375rem;
+}
+
+footer strong { color: var(--tinta); }
+footer a { color: inherit; overflow-wrap: anywhere; }
+footer a:hover { color: var(--jawa); }
+
+#pesan, .pesan {
+  grid-column: 1 / -1;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--tinta);
+  color: #fff;
+}
+
+@media (max-width: 1080px) {
+  .lebar, .sempit, .separuh { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  body { padding: 0; }
+  .panel { padding: 24px 12px; border-radius: 0; }
+  header, .ringkasan, footer { padding: 0 8px; }
+  .ringkasan { margin: 28px 0 12px; }
+  .ringkasan > .pilih, .ringkasan select { flex: 1; }
+  nav a { padding: 0 14px; }
+  .kartu { padding: 20px 16px; border-radius: 20px; }
+  #peta { min-height: 240px; }
+  #bulan-peta { font-size: 1.25rem; }
+  footer { grid-template-columns: 1fr; }
+  th, td { padding: 9px 4px; font-size: 0.9375rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  #peta path { transition: none; }
+}

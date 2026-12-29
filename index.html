@@ -4,51 +4,148 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Radar Pinjol: Pinjaman Online di Indonesia 2025</title>
+  <meta name="description" content="Dashboard pinjaman online berizin OJK di 38 provinsi, Januari sampai Desember 2025.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header>
-    <h1>Radar Pinjol</h1>
-    <p>Visualisasi dan Analisis Spasial Pinjaman Online di Indonesia Periode 2025</p>
-    <label for="filter-bulan">Bulan</label>
-    <select id="filter-bulan"></select>
-  </header>
+  <div class="panel">
+    <header>
+      <div class="judul">
+        <h1>Radar Pinjol</h1>
+        <p>Visualisasi dan Analisis Spasial Pinjaman Online di Indonesia Periode 2025</p>
+      </div>
+      <nav aria-label="Bagian halaman">
+        <a href="#tren">Tren</a>
+        <a href="#sebaran">Peta</a>
+        <a href="#hubungan">Hubungan</a>
+        <a href="#rincian">Tabel</a>
+      </nav>
+    </header>
 
-  <main>
-    <section id="kartu" aria-label="Ringkasan nasional"></section>
+    <main>
+      <p id="pesan" role="alert" hidden></p>
+      <noscript><p class="pesan">Aktifkan JavaScript di browser untuk melihat grafik.</p></noscript>
 
-    <section>
-      <h2>Tren outstanding dan TWP90</h2>
-      <div class="chart"><canvas id="chart-tren" role="img" aria-label="Grafik garis outstanding dan TWP90 nasional per bulan"></canvas></div>
-    </section>
+      <div class="ringkasan">
+        <section id="kartu" aria-label="Ringkasan nasional"></section>
+        <div class="pilih">
+          <label for="filter-bulan">Periode</label>
+          <select id="filter-bulan"></select>
+        </div>
+      </div>
 
-    <section>
-      <h2>Peta per provinsi</h2>
-      <label for="metrik-peta">Tampilkan</label>
-      <select id="metrik-peta">
-        <option value="twp90">TWP90 (%)</option>
-        <option value="outstanding">Outstanding (miliar Rp)</option>
-      </select>
-      <div id="peta"></div>
-    </section>
+      <section class="kartu lebar" id="tren">
+        <div class="kepala">
+          <div>
+            <h2 id="judul-tren"></h2>
+            <p id="ket-tren"></p>
+          </div>
+          <div class="saklar" role="group" aria-label="Ukuran pada grafik tren">
+            <button type="button" data-metrik="twp90" aria-pressed="true">TWP90</button>
+            <button type="button" data-metrik="outstanding" aria-pressed="false">Outstanding</button>
+          </div>
+        </div>
+        <div class="legenda" id="legenda-tren" role="group" aria-label="Tampilkan atau sembunyikan garis"></div>
+        <div class="chart"><canvas id="chart-tren" role="img"></canvas></div>
+        <p class="catatan">Jawa termasuk DKI Jakarta. Klik nama wilayah untuk menyembunyikan garisnya.</p>
+      </section>
 
-    <section>
-      <h2>10 provinsi dengan outstanding terbesar</h2>
-      <div class="chart"><canvas id="chart-bar" role="img" aria-label="Grafik batang 10 provinsi dengan outstanding terbesar"></canvas></div>
-    </section>
+      <section class="kartu sempit" id="porsi">
+        <div class="kepala">
+          <div>
+            <h2>Siapa penyumbang kredit macet?</h2>
+            <p>Porsi pinjaman dan pinjaman macet (%), per wilayah, <span class="periode"></span></p>
+          </div>
+        </div>
+        <div class="chart"><canvas id="chart-porsi" role="img"></canvas></div>
+        <p class="catatan"><span id="ket-porsi"></span> Pinjaman macet dihitung dari outstanding dikali TWP90 tiap provinsi.</p>
+      </section>
 
-    <section>
-      <h2>Outstanding dan TWP90 per provinsi</h2>
-      <div class="chart"><canvas id="chart-scatter" role="img" aria-label="Diagram pencar outstanding terhadap TWP90 untuk 38 provinsi"></canvas></div>
-    </section>
-  </main>
+      <section class="kartu lebar" id="sebaran">
+        <div class="kepala">
+          <div>
+            <h2 id="judul-peta"></h2>
+            <p><span id="ket-peta"></span>, 38 provinsi, <span class="periode"></span></p>
+          </div>
+          <div class="pilih">
+            <button type="button" id="putar" title="Animasi Januari sampai Desember">Putar</button>
+            <label for="metrik-peta">Tampilkan</label>
+            <select id="metrik-peta">
+              <option value="twp90">TWP90</option>
+              <option value="outstanding">Outstanding</option>
+            </select>
+          </div>
+        </div>
+        <div id="peta" role="region" aria-label="Peta 38 provinsi. Angka lengkap ada di tabel semua provinsi."><p id="bulan-peta"></p></div>
+        <ul id="legenda-peta" aria-label="Keterangan warna peta"></ul>
+        <p class="catatan">Makin gelap warnanya, makin tinggi angkanya. Tombol Putar menampilkan perubahan Januari sampai Desember.</p>
+      </section>
 
-  <footer>
-    <p>Sumber: Otoritas Jasa Keuangan, Statistik LPBBTI Desember 2025, Tabel 9.
-      <a href="https://ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/default.aspx">ojk.go.id</a></p>
-    <p>Data hanya mencakup penyelenggara pinjaman online berizin OJK. TWP90 adalah persentase pinjaman yang menunggak lebih dari 90 hari.</p>
-  </footer>
+      <section class="kartu sempit" id="terbesar">
+        <div class="kepala">
+          <div>
+            <h2>Provinsi mana yang pinjamannya terbesar?</h2>
+            <p>Outstanding (triliun rupiah), 10 provinsi teratas, <span class="periode"></span></p>
+          </div>
+        </div>
+        <ul class="legenda kunci">
+          <li><i class="jawa"></i>Jawa lainnya</li>
+          <li><i class="luar"></i>Luar Jawa</li>
+          <li><i class="dki"></i>DKI Jakarta</li>
+        </ul>
+        <div class="chart"><canvas id="chart-bar" role="img"></canvas></div>
+      </section>
+
+      <section class="kartu separuh" id="hubungan">
+        <div class="kepala">
+          <div>
+            <h2>Apakah pinjaman besar berarti macetnya tinggi?</h2>
+            <p>Outstanding (miliar rupiah) dan TWP90 (%), 38 provinsi, <span class="periode"></span></p>
+          </div>
+        </div>
+        <ul class="legenda kunci">
+          <li><i class="jawa"></i>Jawa lainnya</li>
+          <li><i class="luar segitiga"></i>Luar Jawa</li>
+          <li><i class="dki"></i>DKI Jakarta</li>
+        </ul>
+        <div class="chart"><canvas id="chart-scatter" role="img"></canvas></div>
+        <p class="catatan">Satu titik satu provinsi. Nama muncul jika TWP90 minimal 4%. Sumbu outstanding naik 10 kali lipat.</p>
+      </section>
+
+      <section class="kartu separuh" id="rincian">
+        <div class="kepala">
+          <div>
+            <h2>Berapa angka tiap provinsi?</h2>
+            <p>Outstanding (miliar rupiah), rekening aktif, dan TWP90 (%), 38 provinsi, <span class="periode"></span></p>
+          </div>
+        </div>
+        <div class="gulir" tabindex="0" role="region" aria-label="Tabel semua provinsi, bisa digulir">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col"><button type="button" data-urut="nama">Provinsi</button></th>
+                <th scope="col"><button type="button" data-urut="outstanding">Outstanding</button></th>
+                <th scope="col"><button type="button" data-urut="rekening">Rekening aktif</button></th>
+                <th scope="col"><button type="button" data-urut="twp90">TWP90</button></th>
+              </tr>
+            </thead>
+            <tbody id="tabel"></tbody>
+          </table>
+        </div>
+        <p class="catatan">Klik judul kolom untuk mengurutkan. Gulir untuk melihat semua provinsi.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p><strong>Cakupan data.</strong> Hanya penyelenggara pinjaman online berizin OJK, tidak termasuk pinjol ilegal. Outstanding adalah sisa pinjaman yang belum lunas. TWP90 adalah persentase pinjaman yang menunggak lebih dari 90 hari. Pilihan Keseluruhan 2025 menampilkan rata-rata 12 bulan, bukan jumlah, karena tiap angka adalah posisi pada bulan itu.</p>
+      <p><strong>Sumber.</strong> Otoritas Jasa Keuangan, Statistik LPBBTI Desember 2025, Tabel 9.
+        <a href="https://ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/default.aspx">https://ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/default.aspx</a></p>
+    </footer>
+  </div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
