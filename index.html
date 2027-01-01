@@ -3,148 +3,752 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Radar Pinjol: Pinjaman Online di Indonesia 2025</title>
-  <meta name="description" content="Dashboard pinjaman online berizin OJK di 38 provinsi, Januari sampai Desember 2025.">
+  <title>Radar Pinjol | Visualisasi Spasial Pinjaman Online OJK 2025</title>
+  <meta name="description" content="Dashboard pemaparan data spasial pinjaman online berizin OJK di 38 provinsi Indonesia sepanjang 2025.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="panel">
-    <header>
-      <div class="judul">
-        <h1>Radar Pinjol</h1>
-        <p>Visualisasi dan Analisis Spasial Pinjaman Online di Indonesia Periode 2025</p>
+  <!-- CALM SERENE EMERALD AMBIENT BACKGROUND (Poin 4) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+    <div class="ambient-rings"></div>
+    <div class="ambient-dots"></div>
+  </div>
+
+  <!-- CLEAN STICKY HEADBAR (Poin 1 & Poin 5) -->
+  <header class="headbar">
+    <div class="headbar-inner">
+      <a href="#ikhtisar" class="brand-lockup" aria-label="Radar Pinjol Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="rpHGenZ" x1="8" y1="6" x2="39" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#047857"/>
+                <stop offset="52%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#84cc16"/>
+              </linearGradient>
+              <linearGradient id="rpHGlow" x1="16" y1="8" x2="38" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.55"/>
+                <stop offset="100%" stop-color="#bef264" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path d="M17.2 8.2 H33.6 C35.5 8.2 36.6 10.4 35.5 11.9 L29.8 19.2 H36.4 C38.4 19.2 39.4 21.6 38.1 23.1 L22.4 40.9 C20.8 42.7 17.8 41.2 18.4 38.9 L20.9 29.4 H13.8 C11.9 29.4 10.9 27.2 12 25.7 L17.3 19.2 H10.8 C8.9 19.2 7.8 17 8.9 15.4 L14.9 9.5 C15.5 8.7 16.3 8.2 17.2 8.2 Z" fill="url(#rpHGenZ)"/>
+            <path d="M17.2 8.2 H33.6 C35.5 8.2 36.6 10.4 35.5 11.9 L29.8 19.2 H17.3 L10.8 19.2 C8.9 19.2 7.8 17 8.9 15.4 L14.9 9.5 C15.5 8.7 16.3 8.2 17.2 8.2 Z" fill="url(#rpHGlow)"/>
+            <circle cx="38.5" cy="11.5" r="3" fill="#84cc16"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Radar Pinjol</strong>
+          <small>Data Spasial OJK Indonesia</small>
+        </span>
+      </a>
+
+      <div class="headbar-actions">
+        <!-- Poin 5: "Eksplor Seluruh Data" + clean icon-free month switcher right beside it (keeps animation running!) -->
+        <div class="anim-capsule" id="anim-capsule" role="region" aria-label="Eksplorasi animasi periode 2025">
+          <svg class="anim-border-svg" id="anim-border-svg" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="animBorderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#059669"/>
+                <stop offset="55%" stop-color="#10b981"/>
+                <stop offset="100%" stop-color="#84cc16"/>
+              </linearGradient>
+            </defs>
+            <rect class="anim-border-track" id="anim-border-track" fill="none"/>
+            <rect class="anim-border-progress" id="anim-border-progress" fill="none" stroke="url(#animBorderGrad)" pathLength="100"/>
+          </svg>
+          <button type="button" class="anim-btn" id="btn-anim-toggle" aria-pressed="false" title="Jalankan eksplorasi halus dari Keseluruhan 2025 sampai Desember 2025">
+            <svg class="anim-icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.2 2.8C3.65 2.48 3 2.88 3 3.52V12.48C3 13.12 3.65 13.52 4.2 13.2L12.1 8.72C12.66 8.4 12.66 7.6 12.1 7.28L4.2 2.8Z"/></svg>
+            <svg class="anim-icon-pause" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="3.5" y="2.8" width="3.2" height="10.4" rx="1"/><rect x="9.3" y="2.8" width="3.2" height="10.4" rx="1"/></svg>
+            <span class="anim-btn-text" id="anim-btn-text">Eksplor Seluruh Data</span>
+          </button>
+          <span class="anim-divider" aria-hidden="true"></span>
+          <label class="sr-only" for="headbar-month-select">Pilih bulan eksplorasi</label>
+          <select id="headbar-month-select" class="sr-only" tabindex="-1" aria-hidden="true"></select>
+          <div class="headbar-select-wrap" id="headbar-month-wrap">
+            <button type="button" class="headbar-month-btn" id="headbar-month-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="headbar-month-menu" title="Ganti bulan sambil animasi tetap berjalan">
+              <span id="headbar-month-label">Keseluruhan 2025</span>
+              <svg class="headbar-select-chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.2 6.2L8 10L11.8 6.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="headbar-month-menu" id="headbar-month-menu" role="listbox" aria-label="Pilih periode 2025" hidden></div>
+          </div>
+        </div>
+
+        <span class="ojk-pill">
+          <span class="pulse-dot"></span>
+          <span>95 Penyelenggara Berizin OJK</span>
+        </span>
+
+        <a class="headbar-source" href="https://ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/default.aspx" target="_blank" rel="noopener noreferrer">
+          Sumber Data ↗
+        </a>
       </div>
-      <nav aria-label="Bagian halaman">
-        <a href="#tren">Tren</a>
-        <a href="#sebaran">Peta</a>
-        <a href="#hubungan">Hubungan</a>
-        <a href="#rincian">Tabel</a>
-      </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <p id="pesan" role="alert" hidden></p>
-      <noscript><p class="pesan">Aktifkan JavaScript di browser untuk melihat grafik.</p></noscript>
+  <main class="page-wrap">
+    <p id="pesan" class="banner-alert" role="alert" hidden></p>
+    <noscript><p class="banner-alert">Aktifkan JavaScript di browser untuk menampilkan grafik interaktif.</p></noscript>
 
-      <div class="ringkasan">
-        <section id="kartu" aria-label="Ringkasan nasional"></section>
-        <div class="pilih">
-          <label for="filter-bulan">Periode</label>
-          <select id="filter-bulan"></select>
+    <!-- HERO SECTION: ATAS-BAWAH + SPACIOUS BIG FRAMELESS INDONESIA MAP -->
+    <section class="hero-section reveal" id="ikhtisar" aria-label="Ringkasan utama Radar Pinjol">
+      <div class="hero-header-centered">
+        <div class="meta-pills">
+          <span>Statistik LPBBTI OJK 2025</span>
+          <span>38 Provinsi</span>
+          <span>12 Tabel Resmi</span>
+        </div>
+
+        <h1 class="hero-headline">
+          Melihat peta risiko pinjol di seluruh <span class="headline-grad">Indonesia.</span>
+        </h1>
+
+        <p class="hero-lead">
+          Pemetaan resmi OJK mengenai penyebaran pinjaman online berizin di 38 provinsi sepanjang 2025, disajikan secara ringkas dan jelas agar pola kenaikan risiko di setiap wilayah langsung terbaca.
+        </p>
+
+        <p class="hero-disclaimer">
+          <span>Cakupan data hanya mencakup 95 penyelenggara LPBBTI berizin OJK (88 konvensional dan 7 syariah), tidak termasuk pinjol ilegal.</span>
+        </p>
+      </div>
+
+      <!-- OPEN FRAMELESS ANIMATED INDONESIA RADAR MAP (Centered Backgroundless Radar HUD + Floating Red-Dot Hotspot!) -->
+      <div class="hero-open-map-stage" id="hero-map-stage" aria-live="polite">
+        <!-- Backgroundless Centered Radar Otomatis right in the open middle sky above the archipelago -->
+        <div class="hero-radar-center" aria-label="Status radar otomatis nasional">
+          <div class="auto-period-row">
+            <span class="auto-live-dot"></span>
+            <span class="auto-kicker">RADAR OTOMATIS</span>
+            <span class="auto-period-pill" id="hero-map-period">Keseluruhan 2025</span>
+          </div>
+          <div class="auto-metrics-strip">
+            <div class="auto-metric">
+              <span>TWP90 Nasional</span>
+              <strong id="hero-auto-twp">3,07%</strong>
+            </div>
+            <div class="auto-metric-sep"></div>
+            <div class="auto-metric">
+              <span>Outstanding</span>
+              <strong id="hero-auto-os">Rp86,1 T</strong>
+            </div>
+            <div class="auto-metric-sep"></div>
+            <div class="auto-metric">
+              <span>Keberhasilan Bayar (TKB90)</span>
+              <strong class="text-emerald" id="hero-auto-tkb">96,93%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Large Open Frameless SVG Indonesia Archipelago -->
+        <div class="hero-svg-canvas" id="hero-svg-canvas">
+          <svg id="hero-indonesia-svg" viewBox="0 0 1120 430" role="img" aria-label="Peta animasi mandiri sebaran TWP90 pinjaman online 38 provinsi Indonesia"></svg>
+
+          <!-- Floating Dynamic Hotspot Callout following the red pulsing dot on the map (never covered by map!) -->
+          <button type="button" class="hero-hotspot-float anchor-left-bottom" id="hero-hotspot-float" title="Klik untuk membuka detail provinsi sorotan tertinggi">
+            <span class="hotspot-float-tag"><i class="hotspot-mini-dot"></i>SOROTAN TERTINGGI</span>
+            <strong id="hero-spot-top">DKI Jakarta · 4,87%</strong>
+            <small id="hero-spot-sub">Outstanding Rp13,6 T · Klik detail</small>
+          </button>
+
+          <div class="hero-map-tooltip" id="hero-map-tooltip" hidden></div>
+        </div>
+
+        <!-- Clean Minimal Bottom Legend Strip -->
+        <div class="hero-map-overlay-bottom">
+          <div class="hero-open-legend" aria-label="Skala risiko TWP90">
+            <span>TWP90 Rendah (&lt;1%)</span>
+            <div class="legend-ramp-bar">
+              <i style="background:#d1fae5"></i>
+              <i style="background:#6ee7b7"></i>
+              <i style="background:#fde047"></i>
+              <i style="background:#fb923c"></i>
+              <i style="background:#dc2626"></i>
+            </div>
+            <span>Tinggi (≥5%)</span>
+          </div>
+          <div class="hero-auto-progress" aria-hidden="true">
+            <span class="hero-auto-step-label" id="hero-step-counter">1 / 13</span>
+            <span class="hero-auto-bar"><i id="hero-auto-bar-fill"></i></span>
+          </div>
         </div>
       </div>
 
-      <section class="kartu lebar" id="tren">
-        <div class="kepala">
-          <div>
-            <h2 id="judul-tren"></h2>
-            <p id="ket-tren"></p>
+      <!-- 4 LARGER CRISP KPI CARDS (Synced with Filter / Headbar Eksplor Seluruh Data) -->
+      <div class="kpi-grid" id="kartu" aria-label="Ringkasan indikator nasional">
+        <article class="kpi-card">
+          <div class="kpi-head-row">
+            <span class="kpi-icon ic-emerald" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M3 10.5H17M5 6.5H15C16.1 6.5 17 7.4 17 8.5V14.5C17 15.6 16.1 16.5 15 16.5H5C3.9 16.5 3 15.6 3 14.5V8.5C3 7.4 3.9 6.5 5 6.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="kpi-tag">OUTSTANDING PINJAMAN</span>
           </div>
-          <div class="saklar" role="group" aria-label="Ukuran pada grafik tren">
-            <button type="button" data-metrik="twp90" aria-pressed="true">TWP90</button>
-            <button type="button" data-metrik="outstanding" aria-pressed="false">Outstanding</button>
+          <div class="kpi-num" id="angka-outstanding">Rp86,1 T</div>
+          <p class="kpi-sub" id="ubah-outstanding">Rata-rata posisi 12 bulan 2025</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head-row">
+            <span class="kpi-icon ic-teal" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><circle cx="8" cy="7" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M3 16C3 13.5 5.2 12 8 12C10.8 12 13 13.5 13 16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M14.5 9.5C16 9.5 17 10.5 17 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            </span>
+            <span class="kpi-tag">REKENING AKTIF</span>
+          </div>
+          <div class="kpi-num" id="angka-rekening">24.959.494</div>
+          <p class="kpi-sub" id="ubah-rekening">Rata-rata rekening penerima bulanan</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head-row">
+            <span class="kpi-icon ic-amber" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M10 3.5L17 16H3L10 3.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10 8.5V11.5M10 13.8V13.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="kpi-tag">KREDIT MACET (TWP90)</span>
+          </div>
+          <div class="kpi-num" id="angka-twp90">3,07%</div>
+          <p class="kpi-sub" id="ubah-twp90">Menunggak lebih dari 90 hari</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-head-row">
+            <span class="kpi-icon ic-lime" aria-hidden="true">
+              <svg viewBox="0 0 20 20" fill="none"><path d="M4 13.5L8 9.5L11 12L16 6.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 6.5H16V10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="kpi-tag">PENYALURAN BULANAN</span>
+          </div>
+          <div class="kpi-num" id="angka-penyaluran">Rp28,4 T</div>
+          <p class="kpi-sub" id="ubah-penyaluran">Akumulasi historis Rp1.388,8 T</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FILTER PANEL ("Sesuaikan analisis" + Highlight Bulan Aktif) -->
+    <section class="filter-panel reveal" id="panel-filter" aria-label="Filter analisis data">
+      <div class="filter-header">
+        <div>
+          <span class="eyebrow">EKSPLORASI DATA</span>
+          <h2>Sesuaikan analisis</h2>
+        </div>
+
+        <div class="filter-right-meta">
+          <div class="active-period-highlight" id="active-period-banner" aria-live="polite">
+            <span class="hl-dot"></span>
+            <span>Periode Aktif: <strong id="hl-period-text">Keseluruhan 2025</strong></span>
+          </div>
+          <button type="button" class="btn-reset" id="btn-reset-filter">↺ Reset</button>
+        </div>
+      </div>
+
+      <div class="filter-controls-row">
+        <div class="field-group search-field-group">
+          <label for="cari-data">CARI PROVINSI ATAU BULAN</label>
+          <div class="search-combobox" id="search-combobox">
+            <div class="input-icon-wrap">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              <input type="text" id="cari-data" placeholder="Ketik provinsi, kode, atau bulan (mis. Jawa, DKI, Nov)..." autocomplete="off" role="combobox" aria-expanded="false" aria-controls="search-popover" aria-autocomplete="list">
+              <button type="button" class="search-clear-btn" id="btn-clear-search" aria-label="Hapus pencarian" hidden>✕</button>
+            </div>
+            <div class="search-popover" id="search-popover" role="listbox" aria-label="Hasil pencarian cepat" hidden></div>
+          </div>
+          <span class="search-hint" id="search-feedback" hidden></span>
+        </div>
+
+        <div class="field-group">
+          <label for="filter-bulan">PILIH PERIODE</label>
+          <select id="filter-bulan" class="select-highlight"></select>
+        </div>
+
+        <div class="field-group">
+          <label for="filter-wilayah">WILAYAH</label>
+          <select id="filter-wilayah">
+            <option value="semua">Semua Wilayah (38 Provinsi)</option>
+            <option value="jawa">Pulau Jawa (6 Provinsi)</option>
+            <option value="luar">Luar Jawa (32 Provinsi)</option>
+            <option value="tanpa-dki">Tanpa DKI Jakarta (37 Provinsi)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="filter-risiko">TINGKAT RISIKO TWP90</label>
+          <select id="filter-risiko">
+            <option value="semua">Semua Tingkat Risiko</option>
+            <option value="tinggi">Tinggi (≥ 4%)</option>
+            <option value="sedang">Sedang (2% sampai 4%)</option>
+            <option value="rendah">Rendah (&lt; 2%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="month-strip-wrap">
+        <span class="month-strip-label">BULAN AKTIF</span>
+        <div class="month-pills" id="month-pills" role="group" aria-label="Pilihan cepat bulan 2025"></div>
+      </div>
+    </section>
+
+    <!-- SECTION: TREN & PORSI WILAYAH -->
+    <div class="sec-head" id="tren">
+      <div>
+        <span class="eyebrow">PERKEMBANGAN SEPANJANG 2025</span>
+        <h2>Pola utama tren pinjaman dan kredit macet</h2>
+      </div>
+      <p class="sec-note">Klik nama wilayah pada legenda untuk membandingkan garis tertentu.</p>
+    </div>
+
+    <section class="grid-12">
+      <article class="card span-8 reveal">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div>
+              <h3 id="judul-tren">Bagaimana kredit macet berubah sepanjang 2025?</h3>
+              <p id="ket-tren">TWP90 (%), nasional dan per wilayah, Januari sampai Desember 2025</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <div class="seg-group" role="group" aria-label="Metrik grafik tren">
+              <button type="button" data-metrik="twp90" aria-pressed="true">TWP90</button>
+              <button type="button" data-metrik="outstanding" aria-pressed="false">Outstanding</button>
+              <button type="button" data-metrik="penyaluran" aria-pressed="false">Penyaluran</button>
+            </div>
+            <button type="button" class="chip-btn" id="toggle-ma3" aria-pressed="false" title="Garis penghalusan Moving Average 3 bulan">MA3</button>
           </div>
         </div>
-        <div class="legenda" id="legenda-tren" role="group" aria-label="Tampilkan atau sembunyikan garis"></div>
-        <div class="chart"><canvas id="chart-tren" role="img"></canvas></div>
-        <p class="catatan">Jawa termasuk DKI Jakarta. Klik nama wilayah untuk menyembunyikan garisnya.</p>
-      </section>
 
-      <section class="kartu sempit" id="porsi">
-        <div class="kepala">
-          <div>
-            <h2>Siapa penyumbang kredit macet?</h2>
-            <p>Porsi pinjaman dan pinjaman macet (%), per wilayah, <span class="periode"></span></p>
+        <div class="legend-pills" id="legenda-tren" role="group" aria-label="Tampilkan atau sembunyikan seri"></div>
+        <div class="chart-box h-350">
+          <canvas id="chart-tren" role="img"></canvas>
+        </div>
+        <p class="card-caption">
+          Jawa mencakup 6 provinsi termasuk DKI Jakarta. Kenaikan tajam pada November dan Desember dipicu lonjakan TWP90 di DKI Jakarta dari 3,61% menjadi 11,56%.
+        </p>
+      </article>
+
+      <article class="card span-4 reveal" id="porsi">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div>
+              <h3>Siapa penyumbang kredit macet?</h3>
+              <p>Perbandingan porsi pinjaman vs macet, <span class="periode">Keseluruhan 2025</span></p>
+            </div>
           </div>
         </div>
-        <div class="chart"><canvas id="chart-porsi" role="img"></canvas></div>
-        <p class="catatan"><span id="ket-porsi"></span> Pinjaman macet dihitung dari outstanding dikali TWP90 tiap provinsi.</p>
-      </section>
 
-      <section class="kartu lebar" id="sebaran">
-        <div class="kepala">
-          <div>
-            <h2 id="judul-peta"></h2>
-            <p><span id="ket-peta"></span>, 38 provinsi, <span class="periode"></span></p>
+        <div class="chart-box h-320">
+          <canvas id="chart-porsi" role="img"></canvas>
+        </div>
+        <div class="plain-callout" id="ket-porsi"></div>
+      </article>
+    </section>
+
+    <!-- SECTION: PETA SPASIAL & TOP 10 PROVINSI -->
+    <div class="sec-head" id="spasial">
+      <div>
+        <span class="eyebrow">SEBARAN GEOGRAFIS 38 PROVINSI</span>
+        <h2>Peta risiko spasial dan provinsi dengan nilai terbesar</h2>
+      </div>
+      <p class="sec-note">Klik provinsi mana saja pada peta atau batang grafik untuk membuka pop up detail dan bentuk wilayahnya.</p>
+    </div>
+
+    <section class="grid-12">
+      <article class="card span-7 reveal">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div>
+              <h3 id="judul-peta">Di mana kredit macet paling tinggi?</h3>
+              <p><span id="ket-peta">TWP90 (%)</span>, 38 provinsi Indonesia, <span class="periode">Keseluruhan 2025</span></p>
+            </div>
           </div>
-          <div class="pilih">
-            <button type="button" id="putar" title="Animasi Januari sampai Desember">Putar</button>
-            <label for="metrik-peta">Tampilkan</label>
-            <select id="metrik-peta">
-              <option value="twp90">TWP90</option>
-              <option value="outstanding">Outstanding</option>
+          <div class="card-actions">
+            <label class="sr-only" for="metrik-peta">Pilih metrik peta</label>
+            <select id="metrik-peta" class="select-compact">
+              <option value="twp90">TWP90 (%)</option>
+              <option value="outstanding">Outstanding (Miliar Rp)</option>
+              <option value="penyaluran">Penyaluran Bulanan (Miliar Rp)</option>
             </select>
           </div>
         </div>
-        <div id="peta" role="region" aria-label="Peta 38 provinsi. Angka lengkap ada di tabel semua provinsi."><p id="bulan-peta"></p></div>
-        <ul id="legenda-peta" aria-label="Keterangan warna peta"></ul>
-        <p class="catatan">Makin gelap warnanya, makin tinggi angkanya. Tombol Putar menampilkan perubahan Januari sampai Desember.</p>
-      </section>
 
-      <section class="kartu sempit" id="terbesar">
-        <div class="kepala">
-          <div>
-            <h2>Provinsi mana yang pinjamannya terbesar?</h2>
-            <p>Outstanding (triliun rupiah), 10 provinsi teratas, <span class="periode"></span></p>
+        <div class="map-frame">
+          <div id="peta" role="region" aria-label="Peta interaktif 38 provinsi Indonesia"></div>
+          <div class="map-period-tag" id="bulan-peta">Keseluruhan 2025</div>
+        </div>
+
+        <ul class="map-legend" id="legenda-peta" aria-label="Keterangan warna peta"></ul>
+        <p class="card-caption">
+          Lingkaran merah menandai DKI Jakarta agar tetap mudah terbaca di peta nasional. Klik provinsi mana pun untuk membuka pop up profil 12 bulan beserta visual wilayahnya.
+        </p>
+      </article>
+
+      <article class="card span-5 reveal" id="terbesar">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div>
+              <h3 id="judul-bar">10 Provinsi Pinjaman Terbesar</h3>
+              <p id="ket-bar">Outstanding (triliun Rp), <span class="periode">Keseluruhan 2025</span></p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <div class="seg-group" role="group" aria-label="Metrik peringkat 10 provinsi">
+              <button type="button" data-top="outstanding" aria-pressed="true">Outstanding</button>
+              <button type="button" data-top="twp90" aria-pressed="false">TWP90</button>
+            </div>
           </div>
         </div>
-        <ul class="legenda kunci">
-          <li><i class="jawa"></i>Jawa lainnya</li>
-          <li><i class="luar"></i>Luar Jawa</li>
-          <li><i class="dki"></i>DKI Jakarta</li>
+
+        <ul class="inline-legend">
+          <li><i class="dot-dki"></i>DKI Jakarta</li>
+          <li><i class="dot-jawa"></i>Jawa lainnya</li>
+          <li><i class="dot-luar"></i>Luar Jawa</li>
         </ul>
-        <div class="chart"><canvas id="chart-bar" role="img"></canvas></div>
-      </section>
 
-      <section class="kartu separuh" id="hubungan">
-        <div class="kepala">
-          <div>
-            <h2>Apakah pinjaman besar berarti macetnya tinggi?</h2>
-            <p>Outstanding (miliar rupiah) dan TWP90 (%), 38 provinsi, <span class="periode"></span></p>
+        <div class="chart-box h-360">
+          <canvas id="chart-bar" role="img"></canvas>
+        </div>
+        <p class="card-caption" id="foot-bar"></p>
+      </article>
+    </section>
+
+    <!-- SECTION: KORELASI & MATRIKS PERUBAHAN TWP90 -->
+    <div class="sec-head" id="hubungan">
+      <div>
+        <span class="eyebrow">HUBUNGAN VARIABEL &amp; PERGESERAN RISIKO</span>
+        <h2>Apakah pinjaman besar selalu diikuti kredit macet tinggi?</h2>
+      </div>
+      <p class="sec-note">Sumbu mendatar menggunakan skala logaritmik karena rentang antarprovinsi sangat lebar.</p>
+    </div>
+
+    <section class="grid-12">
+      <article class="card span-7 reveal">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div>
+              <h3>Hubungan Outstanding dan TWP90</h3>
+              <p>Sebaran 38 provinsi, <span class="periode">Keseluruhan 2025</span></p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <span class="corr-chip" id="corr-badge" title="Korelasi Pearson log10 Outstanding terhadap log10 TWP90">r = 0,70</span>
+            <button type="button" class="chip-btn" id="toggle-bubble" aria-pressed="false" title="Ubah ukuran titik berdasarkan jumlah rekening aktif">Mode Bubble</button>
           </div>
         </div>
-        <ul class="legenda kunci">
-          <li><i class="jawa"></i>Jawa lainnya</li>
-          <li><i class="luar segitiga"></i>Luar Jawa</li>
-          <li><i class="dki"></i>DKI Jakarta</li>
+
+        <ul class="inline-legend">
+          <li><i class="dot-dki"></i>DKI Jakarta</li>
+          <li><i class="dot-jawa"></i>Jawa lainnya</li>
+          <li><i class="dot-luar triangle"></i>Luar Jawa</li>
+          <li><i class="dot-dash"></i>Rata-rata Nasional</li>
         </ul>
-        <div class="chart"><canvas id="chart-scatter" role="img"></canvas></div>
-        <p class="catatan">Satu titik satu provinsi. Nama muncul jika TWP90 minimal 4%. Sumbu outstanding naik 10 kali lipat.</p>
-      </section>
 
-      <section class="kartu separuh" id="rincian">
-        <div class="kepala">
-          <div>
-            <h2>Berapa angka tiap provinsi?</h2>
-            <p>Outstanding (miliar rupiah), rekening aktif, dan TWP90 (%), 38 provinsi, <span class="periode"></span></p>
+        <div class="chart-box h-360">
+          <canvas id="chart-scatter" role="img"></canvas>
+        </div>
+        <p class="card-caption">
+          Satu titik mewakili satu provinsi. Jawa Barat memiliki pinjaman terbesar namun TWP90 tetap moderat, sedangkan Kalimantan Utara berpinjaman kecil tetapi TWP90 tergolong tinggi.
+        </p>
+      </article>
+
+      <article class="card span-5 reveal">
+        <div class="card-head">
+          <div class="card-title-row">
+            <div>
+              <h3>Matriks Perubahan TWP90</h3>
+              <p>Pergeseran TWP90 dari Januari ke Desember 2025 (poin persen)</p>
+            </div>
           </div>
         </div>
-        <div class="gulir" tabindex="0" role="region" aria-label="Tabel semua provinsi, bisa digulir">
-          <table>
-            <thead>
-              <tr>
-                <th scope="col"><button type="button" data-urut="nama">Provinsi</button></th>
-                <th scope="col"><button type="button" data-urut="outstanding">Outstanding</button></th>
-                <th scope="col"><button type="button" data-urut="rekening">Rekening aktif</button></th>
-                <th scope="col"><button type="button" data-urut="twp90">TWP90</button></th>
-              </tr>
-            </thead>
-            <tbody id="tabel"></tbody>
-          </table>
-        </div>
-        <p class="catatan">Klik judul kolom untuk mengurutkan. Gulir untuk melihat semua provinsi.</p>
-      </section>
-    </main>
 
-    <footer>
-      <p><strong>Cakupan data.</strong> Hanya penyelenggara pinjaman online berizin OJK, tidak termasuk pinjol ilegal. Outstanding adalah sisa pinjaman yang belum lunas. TWP90 adalah persentase pinjaman yang menunggak lebih dari 90 hari. Pilihan Keseluruhan 2025 menampilkan rata-rata 12 bulan, bukan jumlah, karena tiap angka adalah posisi pada bulan itu.</p>
-      <p><strong>Sumber.</strong> Otoritas Jasa Keuangan, Statistik LPBBTI Desember 2025, Tabel 9.
-        <a href="https://ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/default.aspx">https://ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/default.aspx</a></p>
+        <div class="c6-pane">
+          <div class="hm-meta">
+            <span id="heatmap-summary">20 provinsi naik · 18 provinsi turun (Jan ke Des 2025)</span>
+            <div class="hm-legend" aria-hidden="true">
+              <span>Turun</span>
+              <i style="background:#059669"></i>
+              <i style="background:#a7f3d0"></i>
+              <i style="background:#e5efe8"></i>
+              <i style="background:#fdba74"></i>
+              <i style="background:#dc2626"></i>
+              <span>Naik</span>
+            </div>
+          </div>
+          <div class="heatmap-grid" id="heatmap-grid" role="list" aria-label="Perubahan TWP90 38 provinsi"></div>
+          <p class="card-caption">Klik kotak provinsi untuk membuka pop up detail dan bentuk wilayahnya.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- SECTION: PROFIL LANJUTAN DATABASE OJK -->
+    <div class="sec-head" id="eksplorasi-ojk">
+      <div>
+        <span class="eyebrow">PROFIL LANJUTAN DATABASE OJK</span>
+        <h2>Memahami siapa peminjam, sumber dana, dan kualitas kreditnya</h2>
+      </div>
+      <p class="sec-note">Pilih satu dimensi di bawah untuk membaca data lanjutan OJK dengan ringkas.</p>
+    </div>
+
+    <section class="card deep-card reveal" aria-label="Profil lanjutan database OJK">
+      <div class="deep-tabs" role="tablist" aria-label="Dimensi lanjutan database OJK">
+        <button type="button" class="deep-tab active" role="tab" aria-selected="true" data-tab="demografi">Demografi Umur &amp; Gender</button>
+        <button type="button" class="deep-tab" role="tab" aria-selected="false" data-tab="lender">Sumber Dana Lender</button>
+        <button type="button" class="deep-tab" role="tab" aria-selected="false" data-tab="sektor">Sektor Produktif &amp; UMKM</button>
+        <button type="button" class="deep-tab" role="tab" aria-selected="false" data-tab="kualitas">Kualitas Kredit &amp; Syariah</button>
+      </div>
+
+      <div class="deep-kpi-strip" id="deep-kpi-row"></div>
+
+      <div class="deep-two-col">
+        <div class="sub-chart-card">
+          <div class="sub-head">
+            <div>
+              <h4 id="deep-left-title">Outstanding dan Rasio Macet Menurut Usia</h4>
+              <p id="deep-left-sub">Data perseorangan Tabel 11 OJK</p>
+            </div>
+          </div>
+          <div class="chart-box h-300">
+            <canvas id="chart-deep-left" role="img"></canvas>
+          </div>
+        </div>
+
+        <div class="sub-chart-card">
+          <div class="sub-head">
+            <div>
+              <h4 id="deep-right-title">Komposisi Peminjam Menurut Gender</h4>
+              <p id="deep-right-sub">Perbandingan nilai outstanding Tabel 11 OJK</p>
+            </div>
+          </div>
+          <div class="chart-box h-300">
+            <canvas id="chart-deep-right" role="img"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="plain-callout" id="deep-takeaway"></div>
+    </section>
+
+    <!-- SECTION: TABEL 38 PROVINSI -->
+    <div class="sec-head" id="rincian">
+      <div>
+        <span class="eyebrow">TABEL LENGKAP 38 PROVINSI</span>
+        <h2>Angka terperinci setiap provinsi</h2>
+      </div>
+      <p class="sec-note">Klik judul kolom untuk mengurutkan, atau klik baris provinsi untuk membuka pop up detail wilayah.</p>
+    </div>
+
+    <section class="card reveal">
+      <div class="card-head">
+        <div class="card-title-row">
+          <div>
+            <h3>Rincian Data (<span id="table-count">38</span> provinsi ditampilkan)</h3>
+            <p>Periode aktif: <strong class="periode">Keseluruhan 2025</strong> · Satuan outstanding dalam miliar rupiah</p>
+          </div>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-export" id="btn-export-csv">↓ Unduh CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap" tabindex="0" role="region" aria-label="Tabel rincian data provinsi">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col"><button type="button" data-urut="nama">Provinsi</button></th>
+              <th scope="col">Wilayah</th>
+              <th scope="col" class="num"><button type="button" data-urut="outstanding">Outstanding (M)</button></th>
+              <th scope="col" class="num"><button type="button" data-urut="rekening">Rekening Aktif</button></th>
+              <th scope="col" class="num"><button type="button" data-urut="twp90">TWP90</button></th>
+              <th scope="col" class="num"><button type="button" data-urut="penyaluran">Penyaluran (M)</button></th>
+              <th scope="col" class="num"><button type="button" data-urut="akumulasiDes">Akumulasi (T)</button></th>
+            </tr>
+          </thead>
+          <tbody id="tabel"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION: INSIGHT DARI DATA -->
+    <section class="card insight-showcase reveal" id="insight-data" aria-label="Insight utama dari data OJK 2025">
+      <div class="insight-showcase-head">
+        <div class="card-title-row">
+          <div>
+            <h2>Insight dari data</h2>
+            <p>Sorotan temuan paling unik dan menarik dari 12 tabel resmi OJK · Menyesuaikan periode <strong class="periode">Keseluruhan 2025</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <ol class="insight-showcase-list" id="main-insights"></ol>
+    </section>
+
+    <!-- SECTION: CATATAN DATA & TRANSPARANSI (Atas-Bawah Layout) -->
+    <section class="notes-section reveal" id="metodologi" aria-label="Catatan data dan sumber">
+      <div class="notes-intro">
+        <span class="eyebrow">CATATAN DATA</span>
+        <h2>Konteks sebelum menarik kesimpulan</h2>
+        <p>Penjelasan singkat mengenai sumber resmi, arti istilah keuangan, dan batasan data agar pembacaan tetap akurat.</p>
+      </div>
+      <div class="notes-grid">
+        <article class="note-card">
+          <h3>Sumber Resmi OJK</h3>
+          <p>Seluruh angka bersumber langsung dari publikasi <strong>Statistik LPBBTI Desember 2025</strong> Otoritas Jasa Keuangan (Tabel 1, 4, 5, 6, 7, 8, 9, 10, 11, 12, 18, dan Ikhtisar Syariah). <a href="https://ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/default.aspx" target="_blank" rel="noopener noreferrer">ojk.go.id/fintech ↗</a></p>
+        </article>
+        <article class="note-card">
+          <h3>Arti Istilah Utama</h3>
+          <p><strong>Outstanding</strong> berarti sisa pinjaman yang belum lunas pada akhir bulan (tidak dijumlahkan setahun). <strong>TWP90</strong> adalah porsi pinjaman menunggak lebih dari 90 hari. <strong>Rekening aktif</strong> tidak sama dengan jumlah orang karena satu orang bisa memiliki beberapa akun.</p>
+        </article>
+        <article class="note-card">
+          <h3>Batasan Data</h3>
+          <p>Data hanya mencakup <strong>95 penyelenggara berizin OJK</strong> (tidak termasuk pinjol ilegal) dan tidak menjelaskan penyebab operasional lonjakan akhir tahun. Pada Tabel 10, bulan Maret 2025 untuk pemecahan macet Perseorangan vs Badan Usaha dikecualikan karena anomali berkas sumber, dan jumlah 5 kolektibilitas Desember 2025 (Rp88,6 T) disajikan apa adanya sesuai berkas resmi OJK (selisih Rp8,0 T terhadap total Rp96,6 T).</p>
+        </article>
+        <article class="note-card">
+          <h3>Perhitungan Rata-rata</h3>
+          <p>Mode <em>Keseluruhan 2025</em> menyajikan rata-rata 12 bulan untuk outstanding dan rekening aktif, serta rata-rata tertimbang outstanding untuk TWP90. Perkiraan pinjaman macet dihitung dari <code>outstanding × TWP90</code> per provinsi.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div>
+        <strong>Radar Pinjol</strong> · Proyek Akhir Visualisasi Data · Fakultas Informatika, Telkom University
+        <div class="team-names">
+          Aprilianza M. Yusup (103012300025) · Muhammad Irgiansyah (103012300039) · Arfian G. Mahya (103012300337) · Jeany F. Nayla (103012300357) · Bill S. Sembiring (103012330197)
+        </div>
+      </div>
+      <a class="footer-source-link" href="https://ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech/default.aspx" target="_blank" rel="noopener noreferrer">
+        Sumber Resmi: Statistik LPBBTI OJK Des 2025 ↗
+      </a>
     </footer>
+  </main>
+
+  <!-- POIN 4: CENTERED EXPANDED FLOATING NAVBAR (WITH ALL TEXT LABELS) + BOTTOM-RIGHT CIRCLE FAB -->
+  <nav class="float-center-dock" id="float-pill-dock" aria-label="Navigasi bagian halaman" aria-hidden="true">
+    <a href="#ikhtisar" class="dock-item active" data-section="ikhtisar" title="Ikhtisar" aria-label="Ikhtisar">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="3" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>Ikhtisar</span>
+    </a>
+    <a href="#panel-filter" class="dock-item" data-section="panel-filter" title="Filter" aria-label="Filter">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 5H16.5M6 10H14M8.5 15H11.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      <span>Filter</span>
+    </a>
+    <a href="#tren" class="dock-item" data-section="tren" title="Tren" aria-label="Tren">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14.5L7.5 10L11 12.5L17 5.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Tren</span>
+    </a>
+    <a href="#spasial" class="dock-item" data-section="spasial" title="Peta" aria-label="Peta">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5.5L7.5 3.5L12.5 5.5L17 3.5V14.5L12.5 16.5L7.5 14.5L3 16.5V5.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      <span>Peta</span>
+    </a>
+    <a href="#hubungan" class="dock-item" data-section="hubungan" title="Korelasi" aria-label="Korelasi">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="6.5" cy="12.5" r="2" stroke="currentColor" stroke-width="1.6"/><circle cx="13.5" cy="6.5" r="2.3" stroke="currentColor" stroke-width="1.6"/><path d="M3 3V17H17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <span>Korelasi</span>
+    </a>
+    <a href="#eksplorasi-ojk" class="dock-item" data-section="eksplorasi-ojk" title="Profil OJK" aria-label="Profil OJK">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><ellipse cx="10" cy="6" rx="6.5" ry="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6V14C3.5 15.4 6.4 16.5 10 16.5C13.6 16.5 16.5 15.4 16.5 14V6" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span>Profil OJK</span>
+    </a>
+    <a href="#rincian" class="dock-item" data-section="rincian" title="Tabel" aria-label="Tabel">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 8.5H17M8.5 8.5V16" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span>Tabel</span>
+    </a>
+    <a href="#insight-data" class="dock-item" data-section="insight-data" title="Insight" aria-label="Insight">
+      <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3C6.96 3 4.5 5.46 4.5 8.5C4.5 10.55 5.62 12.33 7.28 13.28L7.6 15.2C7.68 15.66 8.08 16 8.55 16H11.45C11.92 16 12.32 15.66 12.4 15.2L12.72 13.28C14.38 12.33 15.5 10.55 15.5 8.5C15.5 5.46 13.04 3 10 3Z" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/><path d="M8.5 17.5H11.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Insight</span>
+    </a>
+  </nav>
+
+  <button type="button" class="float-fab" id="float-fab" aria-expanded="false" aria-controls="float-pill-dock" title="Buka Navigasi & Filter Data">
+    <svg class="fab-icon-open" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 6H20M7 12H17M10 18H14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+    <svg class="fab-icon-close" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <!-- POIN 2: CENTERED POP-UP MODAL (LEFT: INFO & CHART, RIGHT: FLOATING PROVINCE SILHOUETTE) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="province-modal" id="province-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-top-bar">
+        <div class="modal-title-block">
+          <div class="modal-badges">
+            <span class="modal-region-pill" id="modal-region">Luar Jawa</span>
+            <span class="modal-risk-pill" id="modal-risk">Risiko Rendah</span>
+          </div>
+          <h3 id="modal-title">Sumatera Utara</h3>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Tutup jendela detail provinsi">✕</button>
+      </div>
+
+      <div class="modal-split-grid">
+        <!-- LEFT COLUMN: Complete Provincial Data & 12-Month Trend -->
+        <div class="modal-left-info">
+          <div class="modal-kpis">
+            <div class="mkpi">
+              <span>Outstanding (<span class="periode">Keseluruhan 2025</span>)</span>
+              <strong id="mkpi-os">Rp3,08 T</strong>
+              <small id="mkpi-os-delta">Naik +30,6% sepanjang 2025</small>
+            </div>
+            <div class="mkpi">
+              <span>TWP90 (&gt;90 hari)</span>
+              <strong id="mkpi-twp">1,55%</strong>
+              <small id="mkpi-twp-delta">-0,19 poin persen (Jan ke Des)</small>
+            </div>
+            <div class="mkpi">
+              <span>Rekening Aktif</span>
+              <strong id="mkpi-rek">1.036.941</strong>
+              <small id="mkpi-macet">Est. pinjaman macet Rp47,7 M</small>
+            </div>
+            <div class="mkpi">
+              <span>Penyaluran &amp; Akumulasi</span>
+              <strong id="mkpi-penyaluran">Rp963,8 M/bln</strong>
+              <small id="mkpi-akumulasi">Akumulasi Rp40,47 T</small>
+            </div>
+          </div>
+
+          <div class="modal-chart-card">
+            <h4>Tren 12 Bulan: TWP90 (%) vs Outstanding (Triliun Rp)</h4>
+            <div class="chart-box h-220">
+              <canvas id="chart-modal" role="img"></canvas>
+            </div>
+          </div>
+
+          <div class="plain-callout modal-note" id="modal-insight"></div>
+        </div>
+
+        <!-- RIGHT COLUMN: Levitating Animated Province Territory Silhouette -->
+        <div class="modal-right-territory">
+          <div class="territory-head">
+            <span class="territory-eyebrow">VISUAL WILAYAH TERPILIH</span>
+            <span class="territory-code" id="territory-code">SUMUT</span>
+          </div>
+
+          <div class="territory-float-stage">
+            <div class="territory-glow-ring" aria-hidden="true"></div>
+            <svg id="modal-province-svg" class="floating-province-svg" viewBox="0 0 360 300" role="img" aria-label="Bentuk peta wilayah provinsi terpilih"></svg>
+            <div class="territory-ground-shadow" aria-hidden="true"></div>
+          </div>
+
+          <div class="territory-floating-chips">
+            <div class="t-chip">
+              <span>Peringkat Outstanding</span>
+              <strong id="tchip-rank-os">#6 Nasional</strong>
+            </div>
+            <div class="t-chip">
+              <span>Peringkat TWP90</span>
+              <strong id="tchip-rank-twp">#20 Nasional</strong>
+            </div>
+            <div class="t-chip">
+              <span>Porsi Nasional</span>
+              <strong id="tchip-share">3,69%</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
