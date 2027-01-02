@@ -1,19 +1,20 @@
 # Radar Pinjol
 
-> Visualisasi dan analisis spasial pinjaman online berizin di 38 provinsi Indonesia sepanjang 2025, dengan data dari Otoritas Jasa Keuangan (OJK).
+> Visualisasi dan analisis spasial pinjaman online berizin di 38 provinsi Indonesia sepanjang 2025, dengan data resmi dari Otoritas Jasa Keuangan (OJK).
 
-🌐 Demo: [ISI URL SETELAH DEPLOY]
+🌐 Demo: https://radar-pinjol.vercel.app/
 
 ## Isi Dashboard
 
-- Chart 1: Line chart tren, menampilkan TWP90 atau outstanding per bulan untuk nasional, Jawa, luar Jawa, dan DKI Jakarta
-- Chart 2: Stacked bar chart porsi, membandingkan porsi pinjaman dan pinjaman macet per wilayah
-- Chart 3: Bar chart 10 provinsi dengan outstanding terbesar
-- Chart 4: Scatter plot hubungan outstanding dan TWP90 di 38 provinsi
-- Peta: sebaran TWP90 atau outstanding per provinsi
-- Tabel: outstanding, rekening aktif, dan TWP90 tiap provinsi
-- Fitur interaktif: tooltip, filter periode (keseluruhan 2025 atau per bulan), pilihan ukuran di grafik tren dan peta, legenda tren yang bisa diklik, dan tabel yang bisa diurutkan
-- Animasi: angka ringkasan menghitung naik, grafik muncul saat digulir, dan peta yang bisa diputar dari Januari sampai Desember
+- Chart 1: Line chart tren, menampilkan TWP90 atau outstanding per bulan untuk nasional, Jawa, luar Jawa, dan DKI Jakarta (otomatis menyesuaikan dengan filter provinsi/wilayah/risiko aktif), dilengkapi tombol penghalusan Moving Average 3 bulan (MA3) dan penanda vertikal bulan aktif yang bergeser halus
+- Chart 2: Stacked bar chart porsi, membandingkan porsi pinjaman dan pinjaman macet per wilayah maupun terhadap provinsi/kelompok yang difilter dengan transisi morphing halus antarbulan
+- Chart 3: Bar chart 10 provinsi teratas berdasarkan outstanding atau TWP90
+- Chart 4: Scatter plot hubungan outstanding (skala logaritmik) dan TWP90 di 38 provinsi, dilengkapi garis rata-rata nasional dan koefisien korelasi log-log (r)
+- Peta: choropleth interaktif sebaran TWP90 atau outstanding di 38 provinsi
+- Tabel & Insight: tabel 38 provinsi yang dapat diurutkan serta kartu Insight Utama dinamis yang menyoroti temuan paling relevan untuk periode dan filter aktif
+- Pop-up Informasi Detail: klik elemen pada peta, grafik batang, scatter plot, tabel, maupun hasil pencarian langsung membuka pop-up detail wilayah (siluet peta datar dengan warna sesuai skala peta di bagian atas, indikator kunci dan grafik tren 12 bulan di bagian bawah); klik pada grafik tren dan porsi membuka pop-up ringkasan bulan atau kelompok wilayah
+- Navigasi & Filter: navigasi atas di sebelah judul tetap tersedia disertai tombol lingkaran melayang di kanan bawah yang membuka navbar pill di tengah bawah, pencarian cepat provinsi/bulan, serta filter periode, wilayah, provinsi, dan risiko TWP90 yang tersinkronisasi ke seluruh visualisasi
+- Animasi: tombol kaca melayang **Eksplor Data** di tengah bawah (naik otomatis di atas navbar filter saat dibuka) dengan *outline progress bar* jeda antarbulan (~2,75 detik/bulan) yang menampilkan periode aktif dan kembali ke periode awal pilihan pengguna setelah Desember, angka KPI count-up, animasi CSS fade-in kartu, dan entrance Chart.js
 
 ## Sumber Data
 
@@ -27,11 +28,11 @@
 | Rekening aktif | Jumlah rekening penerima pinjaman aktif | Rekening |
 | TWP90 | Porsi pinjaman yang menunggak lebih dari 90 hari | Persen |
 
-Data hanya mencakup penyelenggara berizin OJK, tidak termasuk pinjol ilegal. Pilihan "Keseluruhan 2025" menampilkan rata-rata 12 bulan. Rata-rata TWP90 dibobot dengan outstanding.
+Data hanya mencakup 95 penyelenggara berizin OJK, tidak termasuk pinjol ilegal. Pilihan "Keseluruhan 2025" menampilkan rata-rata 12 bulan, dan rata-rata TWP90 dibobot dengan outstanding.
 
 ## Cara Jalankan di Lokal
 
-Buka `index.html` langsung di browser, atau pakai Live Server di VS Code. Perlu koneksi internet untuk memuat Chart.js, Leaflet, dan font.
+Buka `index.html` langsung di browser, atau jalankan server statis sederhana (misalnya Live Server di VS Code atau `python -m http.server 8080`). Perlu koneksi internet untuk memuat Chart.js, Leaflet, dan font.
 
 ## Struktur File
 
@@ -39,7 +40,7 @@ Buka `index.html` langsung di browser, atau pakai Live Server di VS Code. Perlu 
 radar-pinjol/
 ├── index.html   halaman utama
 ├── style.css    tampilan
-├── app.js       logika grafik, peta, filter, dan tabel
+├── app.js       logika grafik, peta, filter, animasi halus, pop-up detail, navigasi, dan tabel
 ├── data.js      data OJK per provinsi per bulan
 ├── peta.js      batas 38 provinsi (GeoJSON)
 └── README.md
@@ -47,8 +48,8 @@ radar-pinjol/
 
 ## Teknologi
 
-- Chart.js 4.4.9 (grafik)
-- Leaflet 1.9.4 (peta)
+- Chart.js 4.4.9 (visualisasi grafik)
+- Leaflet 1.9.4 (peta choropleth)
 - HTML + CSS + JavaScript
 - Vercel (deployment)
 
